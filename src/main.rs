@@ -6,6 +6,7 @@ mod day11;
 mod day2;
 mod day3;
 mod day5;
+mod day6;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
@@ -34,6 +35,7 @@ fn main() {
         2 => day2::solve(input),
         3 => day3::solve(input),
         5 => day5::solve(input),
+        6 => day6::solve(input),
         11 => day11::solve(input),
         _ => {
             eprintln!("day {} not implemented yet", day);

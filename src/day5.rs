@@ -5,7 +5,9 @@ pub fn solve(input: String) -> String {
     let mut fresh = 0;
 
     for line in lines.by_ref() {
-        if line.is_empty() { break; }
+        if line.is_empty() {
+            break;
+        }
         let lowhi: Vec<&str> = line.split('-').collect();
         let low = lowhi[0].parse().unwrap();
         let hi = lowhi[1].parse().unwrap();
@@ -27,7 +29,7 @@ pub fn solve(input: String) -> String {
         } else {
             let last_idx = merged.len() - 1;
             let (last_low, last_hi) = merged[last_idx];
-            
+
             if low <= last_hi + 1 {
                 merged[last_idx] = (last_low, last_hi.max(hi));
             } else {
@@ -35,12 +37,6 @@ pub fn solve(input: String) -> String {
             }
         }
     }
-
-    /* this is for part
-    for (low, hi) in &merged {
-        fresh += hi-low+1;
-    }
-    */
 
     for fruit in fruits {
         match merged.binary_search_by(|(low, hi)| {
@@ -56,6 +52,12 @@ pub fn solve(input: String) -> String {
             Err(_) => {}
         }
     }
+
+    let mut sum = 0;
+    for (low, hi) in &merged {
+        sum += hi - low + 1;
+    }
+    println!("day2 {sum}");
 
     format!("{}", fresh)
 }
